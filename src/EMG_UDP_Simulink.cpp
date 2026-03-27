@@ -20,7 +20,7 @@ void EMGUDPSimulink::init(std::string xmlName, std::string executionName)
 
 	//If we save the data create logger class
 	if (_record)
-		_logger = new OpenSimFileLogger<int>(_outDirectory);
+		_logger = new CeinmsFileLogger<int>(_outDirectory);
 
 	//pointer to subject XML
 	std::auto_ptr<NMSmodelType> subjectPointer;
@@ -70,12 +70,6 @@ void EMGUDPSimulink::init(std::string xmlName, std::string executionName)
 		//get name channel
 		nameSet_.insert(it->name());
 		nameVect_.push_back(it->name());
-	}
-
-	//Create file for saving data
-	if (_record)
-	{
-		_logger->addLog(Logger::EmgsFilter, nameVect_);
 	}
 
 	//Bool to stop thread
@@ -161,14 +155,6 @@ void EMGUDPSimulink::EMGFeed()
 		dataEMG_ = tempEMGdata;
 		newData_ = true;
 		EMGMutex_.unlock();
-		if (_record)
-		{
-			loggerMutex_.lock();
-			_logger->log(Logger::EmgsFilter, timeInitCpy, tempEMGdata);
-			loggerMutex_.unlock();
-		}
-		
-		
 	}
 
 	closesocket(socketC);
