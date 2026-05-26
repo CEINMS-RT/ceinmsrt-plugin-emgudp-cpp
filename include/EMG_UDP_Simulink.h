@@ -15,7 +15,7 @@
 #include <Filter.h>
 #include <chrono>
 #include <ctime>
-#include "OpenSimFileLogger.h"
+#include "CeinmsFileLogger.h"
 #include <thread>
 #include <mutex>
 #include <condition_variable>
@@ -145,7 +145,7 @@ protected:
 	std::string ip_;
 	int port_;
 
-	OpenSimFileLogger<int>* _logger;
+	CeinmsFileLogger<int>* _logger;
 
 	ExecutionEmgXml* _executionEmgXml;
 
